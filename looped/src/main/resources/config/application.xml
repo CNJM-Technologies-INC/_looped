@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    
+    <!-- ========================================== -->
+    <!-- APPLICATION CONFIGURATION                  -->
+    <!-- ========================================== -->
+    <app>
+        <baseUrl type="clear-text">http://localhost:9876</baseUrl>
+    </app>
+    
+    <!-- ========================================== -->
+    <!-- WHATSAPP CONFIGURATION                     -->
+    <!-- ========================================== -->
+    <whatsapp>
+        <admin>
+            <phone type="clear-text">+254741593506</phone>
+        </admin>
+    </whatsapp>
+    
+    <!-- ========================================== -->
+    <!-- SERVER CONFIGURATION                       -->
+    <!-- ========================================== -->
+    <server>
+        <host type="clear-text">0.0.0.0</host>
+        <port type="clear-text">9876</port>
+    </server>
+    
+    <!-- ========================================== -->
+    <!-- DATABASE CONFIGURATION                     -->
+    <!-- ========================================== -->
+    <database>
+        <host type="clear-text">localhost</host>
+        <port type="clear-text">5432</port>
+        <name type="clear-text">looped</name>
+        <user type="clear-text">postgres</user>
+        <!-- 
+            For encrypted values, use type="encrypted" and provide base64-encoded encrypted value
+            For now, using clear-text. In production, encrypt this value.
+        -->
+        <password type="clear-text">5432</password>
+        <pool>
+            <size type="clear-text">10</size>
+            <minIdle type="clear-text">2</minIdle>
+            <connectionTimeout type="clear-text">30000</connectionTimeout>
+            <idleTimeout type="clear-text">600000</idleTimeout>
+            <maxLifetime type="clear-text">1800000</maxLifetime>
+        </pool>
+    </database>
+    
+    <!-- ========================================== -->
+    <!-- JWT CONFIGURATION                          -->
+    <!-- ========================================== -->
+    <jwt>
+        <!-- IMPORTANT: Change this in production and encrypt it! -->
+        <secret type="clear-text">CHANGE_THIS_SECRET_IN_PRODUCTION_USE_LONG_RANDOM_STRING</secret>
+        <expiry>
+            <access type="clear-text">900</access>        <!-- 15 minutes in seconds -->
+            <refresh type="clear-text">604800</refresh>   <!-- 7 days in seconds -->
+        </expiry>
+    </jwt>
+    
+    <!-- ========================================== -->
+    <!-- EMAIL CONFIGURATION                        -->
+    <!-- ========================================== -->
+    <email>
+        <enabled type="clear-text">true</enabled>
+        <smtp>
+            <host type="clear-text">smtp.gmail.com</host>
+            <port type="clear-text">587</port>
+            <username type="clear-text">your-email@gmail.com</username>
+            <password type="encrypted">your-app-password-here</password>
+            <from type="clear-text">noreply@looped.co.ke</from>
+        </smtp>
+    </email>
+    
+    <!-- ========================================== -->
+    <!-- SMS CONFIGURATION                          -->
+    <!-- ========================================== -->
+    <sms>
+        <enabled type="clear-text">false</enabled>
+        <provider type="clear-text">africas_talking</provider>
+        <apiKey type="clear-text">your-api-key-here</apiKey>
+        <username type="clear-text">your-username</username>
+        <senderId type="clear-text">LOOPED</senderId>
+    </sms>
+    
+    <!-- ========================================== -->
+    <!-- AI CONFIGURATION                           -->
+    <!-- ========================================== -->
+    <ai>
+        <enabled type="clear-text">false</enabled>
+        <provider type="clear-text">openai</provider>
+        <apiKey type="clear-text">your-openai-api-key</apiKey>
+        <model type="clear-text">gpt-3.5-turbo</model>
+    </ai>
+    
+    <!-- ========================================== -->
+    <!-- FILE UPLOAD CONFIGURATION                  -->
+    <!-- ========================================== -->
+    <upload>
+        <directory type="clear-text">./uploads</directory>
+        <maxSize type="clear-text">26214400</maxSize>  <!-- 25MB in bytes -->
+        <allowedTypes type="clear-text">image/jpeg,image/png,image/gif,image/webp</allowedTypes>
+    </upload>
+    
+    <!-- ========================================== -->
+    <!-- SECURITY CONFIGURATION                     -->
+    <!-- ========================================== -->
+    <security>
+        <bcrypt>
+            <rounds type="clear-text">10</rounds>
+        </bcrypt>
+        <rateLimit>
+            <enabled type="clear-text">true</enabled>
+            <requests type="clear-text">100</requests>
+            <windowSeconds type="clear-text">60</windowSeconds>
+        </rateLimit>
+    </security>
+    
+    <!-- ========================================== -->
+    <!-- CORS CONFIGURATION                         -->
+    <!-- ========================================== -->
+    <cors>
+        <enabled type="clear-text">true</enabled>
+        <allowedOrigins type="clear-text">http://localhost:5173,http://localhost:3000</allowedOrigins>
+        <allowedMethods type="clear-text">GET,POST,PUT,PATCH,DELETE,OPTIONS</allowedMethods>
+        <allowedHeaders type="clear-text">Content-Type,Authorization</allowedHeaders>
+    </cors>
+    
+    <!-- ========================================== -->
+    <!-- LOGGING CONFIGURATION                      -->
+    <!-- ========================================== -->
+    <logging>
+        <level type="clear-text">INFO</level>
+        <console>
+            <enabled type="clear-text">true</enabled>
+            <pattern type="clear-text">%time% %-5level [%thread%] %logger% - %message%</pattern>
+            <colors type="clear-text">true</colors>
+        </console>
+        <file>
+            <enabled type="clear-text">true</enabled>
+            <directory type="clear-text">logs</directory>
+            <filename type="clear-text">looped.log</filename>
+            <maxSize type="clear-text">10485760</maxSize>
+            <maxFiles type="clear-text">10</maxFiles>
+            <pattern type="clear-text">%datetime% %-5level [%thread%] %logger% - %message%</pattern>
+        </file>
+        <packages>
+            <package name="ke.co.looped" level="INFO" />
+            <package name="io.undertow" level="WARN" />
+            <package name="org.xnio" level="WARN" />
+            <package name="org.jboss" level="WARN" />
+            <package name="com.zaxxer.hikari" level="INFO" />
+        </packages>
+    </logging>
+    <!-- ========================================== -->
+    <!-- ENGINE CONFIGURATION                       -->
+    <!-- ========================================== -->
+    <engines>
+        <audit>
+            <enabled type="clear-text">true</enabled>
+        </audit>
+        <email>
+            <enabled type="clear-text">true</enabled>
+        </email>
+        <sms>
+            <enabled type="clear-text">false</enabled>
+        </sms>
+        <ai>
+            <enabled type="clear-text">false</enabled>
+        </ai>
+    </engines>
+    
+</configuration>

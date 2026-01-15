@@ -1,0 +1,16 @@
+target/ 
+.m2/ 
+./.m2repository
+.m2repository
+*.iml 
+.idea/ 
+.vscode/ 
+.eclipse/ 
+.classpath 
+.project 
+.settings/ 
+target/ 
+./.m2
+
+./.vscode
+.vscode

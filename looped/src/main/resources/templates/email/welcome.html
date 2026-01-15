@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to Looped</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #4F46E5;
+        }
+        h1 {
+            color: #1F2937;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .feature {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #F9FAFB;
+            border-radius: 6px;
+        }
+        .feature-title {
+            font-weight: 600;
+            color: #4F46E5;
+            margin-bottom: 5px;
+        }
+        .button {
+            display: inline-block;
+            background-color: #4F46E5;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-weight: 600;
+        }
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #E5E7EB;
+            font-size: 14px;
+            color: #6B7280;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">looped</div>
+        </div>
+        
+        <h1>Welcome to Looped, {{firstName}}! 🎉</h1>
+        
+        <p>Your email has been verified successfully! You're now part of Kenya's trusted marketplace for second-hand items.</p>
+        
+        <div class="feature">
+            <div class="feature-title">🛍️ Buy with Confidence</div>
+            <p>Browse thousands of quality second-hand items with buyer protection through our escrow system.</p>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-title">💰 Sell Easily</div>
+            <p>List your items in minutes and reach thousands of potential buyers across Kenya.</p>
+        </div>
+        
+        <div class="feature">
+            <div class="feature-title">🔒 Secure Transactions</div>
+            <p>All payments are held in escrow until you confirm receipt of your item.</p>
+        </div>
+        
+        <div style="text-align: center;">
+            <a href="{{dashboardUrl}}" class="button">Go to Dashboard</a>
+        </div>
+        
+        <p>Need help getting started? Check out our <a href="{{helpUrl}}">Help Center</a> or contact our support team.</p>
+        
+        <div class="footer">
+            <p>© 2025 Looped Marketplace. All rights reserved.</p>
+            <p>This is an automated email. Please do not reply.</p>
+        </div>
+    </div>
+</body>
+</html>

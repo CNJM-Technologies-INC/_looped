@@ -1,0 +1,219 @@
+-- =====================================================================
+-- Company: CNJM Technologies INC
+-- Author: James Mwangi Njenga (Camresh)
+-- Purpose: Foundational common tables applicable across all systems
+-- Version: v1.0.0
+-- File: common_tables.sql
+-- Description: This file outlines shared entity structures, their fields,
+--              relationships, indexing, and notes on usage across services.
+-- =====================================================================
+
+-- ==============================
+-- TABLE: genders
+-- Description: Reference for gender values.
+-- ==============================
+-- gender          TEXT PRIMARY KEY
+-- description     TEXT NOT NULL
+-- Created At & Updated At: Included via standard practice
+
+-- ==============================
+-- TABLE: roles
+-- Description: System-wide user roles. NOT ENUM. Changeable at runtime.
+-- ==============================
+-- role_id         SERIAL PRIMARY KEY
+-- role_name       TEXT UNIQUE NOT NULL
+-- description     TEXT
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- INDEX: full_index_roles_role_name
+
+-- ==============================
+-- TABLE: countries
+-- Description: Global country registry
+-- ==============================
+-- country_code    TEXT PRIMARY KEY (ISO 3166-1 alpha-2)
+-- name            TEXT NOT NULL
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- ==============================
+-- TABLE: locations
+-- Description: Self-referencing location hierarchy
+-- ==============================
+-- location_id     SERIAL PRIMARY KEY
+-- name            TEXT NOT NULL
+-- parent_id       INTEGER REFERENCES locations(location_id)
+-- location_type   TEXT NOT NULL (e.g., city, county)
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- ==============================
+-- TABLE: branches
+-- Description: Represents offices or physical/virtual nodes.
+-- ==============================
+-- branch_id       SERIAL PRIMARY KEY
+-- name            TEXT NOT NULL UNIQUE
+-- code            TEXT UNIQUE
+-- country_code    TEXT REFERENCES countries(country_code)
+-- location_id     INTEGER REFERENCES locations(location_id)
+-- is_active       BOOLEAN DEFAULT TRUE
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- INDEX: full_index_branches_name
+
+-- ==============================
+-- TABLE: users
+-- Description: System-wide user identity. Connected to branch and role.
+-- ==============================
+-- user_id         SERIAL PRIMARY KEY
+-- role_id         INTEGER REFERENCES roles(role_id)
+-- gender          TEXT REFERENCES genders(gender)
+-- branch_id       INTEGER REFERENCES branches(branch_id)
+-- first_name      VARCHAR(100) NOT NULL
+-- middle_name     VARCHAR(100)
+-- last_name       VARCHAR(100) NOT NULL
+-- username        VARCHAR(50) UNIQUE
+-- email           VARCHAR(150) UNIQUE
+-- phone_number    VARCHAR(20) UNIQUE
+-- national_id     VARCHAR(20)
+-- date_of_birth   DATE
+-- profile_image_url TEXT
+-- password_hash   TEXT NOT NULL
+-- last_login      TIMESTAMP
+-- is_active       BOOLEAN DEFAULT TRUE
+-- is_deleted      BOOLEAN DEFAULT FALSE
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- INDEXES:
+--   full_index_users_email
+--   full_index_users_username
+--   full_index_users_phone_number
+
+-- ==============================
+-- TABLE: contact_methods
+-- Description: Communication types (e.g. phone, email)
+-- ==============================
+-- method          TEXT PRIMARY KEY
+-- description     TEXT
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- ==============================
+-- TABLE: settings
+-- Description: System-wide key-value store
+-- ==============================
+-- key             TEXT PRIMARY KEY
+-- value           TEXT NOT NULL
+-- description     TEXT
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- ==============================
+-- TABLE: audit_logs
+-- Description: Tracks user actions
+-- ==============================
+-- audit_id        SERIAL PRIMARY KEY
+-- user_id         INTEGER REFERENCES users(user_id)
+-- action          TEXT NOT NULL (e.g., CREATE, DELETE)
+-- table_name      TEXT NOT NULL
+-- row_id          INTEGER
+-- old_data        JSONB
+-- new_data        JSONB
+-- ip_address      TEXT
+-- user_agent      TEXT
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- INDEX: full_index_audit_logs_user_id
+
+-- ==============================
+-- TABLE: system_logs
+-- Description: Logs internal system events/errors
+-- ==============================
+-- log_id          SERIAL PRIMARY KEY
+-- level           TEXT NOT NULL (e.g., INFO, ERROR)
+-- message         TEXT NOT NULL
+-- trace           TEXT
+-- source          TEXT
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- INDEX: full_index_system_logs_level
+
+-- ==============================
+-- TABLE: currencies
+-- Description: Currency registry for global/multi-national support
+-- ==============================
+-- currency_code   TEXT PRIMARY KEY (e.g., KES, USD)
+-- name            TEXT NOT NULL
+-- symbol          TEXT NOT NULL (e.g., KSh, $)
+-- exchange_rate_to_base NUMERIC(15,6)
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- ==============================
+-- TABLE: languages
+-- Description: Languages supported in the system for localization
+-- ==============================
+-- language_code   TEXT PRIMARY KEY (e.g., en, sw)
+-- name            TEXT NOT NULL
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- ==============================
+-- TABLE: files
+-- Description: System-wide file upload metadata
+-- ==============================
+-- file_id         SERIAL PRIMARY KEY
+-- user_id         INTEGER REFERENCES users(user_id)
+-- file_name       TEXT NOT NULL
+-- file_type       TEXT
+-- file_url        TEXT
+-- related_table   TEXT
+-- related_id      INTEGER
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- ==============================
+-- TABLE: notifications
+-- Description: Internal message delivery for users
+-- ==============================
+-- notification_id SERIAL PRIMARY KEY
+-- user_id         INTEGER REFERENCES users(user_id)
+-- title           TEXT NOT NULL
+-- body            TEXT
+-- is_read         BOOLEAN DEFAULT FALSE
+-- read_at         TIMESTAMP
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- ==============================
+-- TABLE: tags
+-- Description: Taggable metadata for labeling users, files, records etc.
+-- ==============================
+-- tag_id          SERIAL PRIMARY KEY
+-- tag_name        TEXT UNIQUE NOT NULL
+-- tag_type        TEXT NOT NULL (e.g., product, transaction)
+-- description     TEXT
+-- created_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+-- updated_at      TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+
+-- ==============================
+-- RELATIONSHIPS SUMMARY
+-- users.role_id → roles.role_id
+-- users.branch_id → branches.branch_id
+-- users.gender → genders.gender
+-- audit_logs.user_id → users.user_id
+-- audit_logs.table_name → tracked table name
+-- branches.country_code → countries.country_code
+-- branches.location_id → locations.location_id
+-- locations.parent_id → locations.location_id
+-- files.user_id → users.user_id
+-- notifications.user_id → users.user_id
+
+-- ==============================
+-- TRIGGERS (Minimal, API-level preferred)
+-- If necessary:
+--   - Trigger to auto-update updated_at on row update
+--   - Audit logging trigger (INSERT/UPDATE/DELETE)
+--   - Denormalization helpers only if performance becomes critical
+
+-- END OF FILE
